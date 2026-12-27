@@ -697,9 +697,15 @@
     // ================== CONFIGURACIÓN ==================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxFD9ifQXUGutvyk8Es26g0bFKPBaIRI6GD4gttslr8_sKoxmSphvoXq0OarumpO6zwg/exec";
     const WHATSAPP_RENOVACION = "593962100879"; // Ej: 593991234567
-    document.getElementById("soporteWaLink").href = `https://wa.me/${WHATSAPP_RENOVACION}?text=${encodeURIComponent("Hola JONetwork, necesito ayuda para sacar mi código.")}`;
-
-    // PEGA AQUÍ TU firebaseConfig (reemplaza todo este objeto):
+    document.getElementById("soporteWaLink").addEventListener("click", (e) => {
+    e.preventDefault();
+    const platNombre = NOMBRES_PLAT[plataformaActual] || plataformaActual;
+    const correoEscrito = document.getElementById("correoInput").value.trim();
+    const msg = correoEscrito
+    ? `Hola JONetwork, necesito ayuda con mi código de ${platNombre}.\nCorreo: ${correoEscrito}`
+    : `Hola JONetwork, necesito ayuda con mi código de ${platNombre}.`;
+    window.open(`https://wa.me/${WHATSAPP_RENOVACION}?text=${encodeURIComponent(msg)}`, "_blank");
+    });    // PEGA AQUÍ TU firebaseConfig (reemplaza todo este objeto):
     const firebaseConfig = {
     apiKey: "AIzaSyBUEX0yXucPuYYJwTqRnmBjaZqerk4RtBg",
     authDomain: "jonetwork-codigos.firebaseapp.com",
@@ -813,7 +819,8 @@
 
         const data = snap.data();
         if (!data.activo || data.vence < hoyISO()) {
-          const waUrl = `https://wa.me/${WHATSAPP_RENOVACION}?text=${encodeURIComponent("Hola, quiero renovar mi cuenta: " + correo)}`;
+          const platNombre = NOMBRES_PLAT[data.plataforma || plataformaActual] || plataformaActual;
+          const waUrl = `https://wa.me/${WHATSAPP_RENOVACION}?text=${encodeURIComponent(`Hola JONetwork, quiero renovar mi cuenta de ${platNombre}.\nCorreo: ${correo}`)}`;
           renderResult("resultBox", false, `
             <div>Tu suscripción venció el <b>${data.vence}</b>.</div>
             <a class="btn-wa" href="${waUrl}" target="_blank">Renovar por WhatsApp</a>
