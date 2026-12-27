@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JONetwork | Centro de Códigos</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #141824;
+      --border: #23293d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #00e5ff;
+      --accent-2: #7c3aed;
+      --ok: #10b981;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 18px;
+    }
+    .wrap { width: 100%; max-width: 480px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+    }
+    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: .5px; }
+    .brand span { color: var(--accent); }
+    .btn-ghost {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 12px; border-radius: 10px; cursor: pointer; font-size: .85rem;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    h2 { margin: 0 0 6px; font-size: 1.15rem; }
+    p.sub { margin: 0 0 16px; color: var(--muted); font-size: .9rem; }
+    label { display: block; font-size: .82rem; color: var(--muted); margin: 12px 0 6px; }
+    input, select {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0e111a; color: var(--text); font-size: .95rem; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .platforms {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 6px;
+    }
+    .plat-btn {
+      padding: 10px 6px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0e111a; color: var(--text); cursor: pointer; font-weight: 600; font-size: .85rem;
+      transition: .15s;
+    }
+    .plat-btn.active {
+      border-color: var(--accent); background: rgba(0, 229, 255, .12); color: var(--accent);
+    }
+    .btn-primary {
+      width: 100%; margin-top: 16px; padding: 13px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;
+    }
+    .btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+    .result {
+      margin-top: 16px; padding: 14px; border-radius: 12px; display: none;
+      border: 1px solid var(--border); background: #0e111a;
+    }
+    .result.ok { border-color: var(--ok); }
+    .result.err { border-color: var(--err); }
+    .code-box {
+      font-size: 1.8rem; font-weight: 800; letter-spacing: 4px; text-align: center;
+      color: var(--accent); margin: 10px 0; word-break: break-all;
+    }
+    .btn-copy, .btn-wa {
+      width: 100%; padding: 10px; border-radius: 10px; border: none; cursor: pointer;
+      font-weight: 700; margin-top: 8px; display: block; text-align: center; text-decoration: none;
+    }
+    .btn-copy { background: var(--ok); color: #062118; }
+    .btn-wa { background: #25D366; color: #052e16; }
+    .hidden { display: none !important; }
+    .client-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      margin-top: 10px; background: #0e111a; font-size: .85rem;
+    }
+    .client-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; }
+    .badge.ok { background: rgba(16,185,129,.2); color: #34d399; }
+    .badge.exp { background: rgba(239,68,68,.2); color: #f87171; }
+    .mini-actions { display: flex; gap: 6px; margin-top: 8px; }
+    .mini-btn {
+      flex: 1; padding: 6px; border-radius: 8px; border: 1px solid var(--border);
+      background: #141824; color: var(--text); cursor: pointer; font-size: .78rem;
+    }
+    .mini-btn.del { border-color: rgba(239,68,68,.4); color: #f87171; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">JO<span>Network</span></div>
+      <button id="toggleAdminBtn" class="btn-ghost">Admin</button>
+    </header>
+
+    <!-- VISTA CLIENTE -->
+    <section id="clientView" class="card">
+      <h2>Consultar código</h2>
+      <p class="sub">Elige tu plataforma e ingresa los datos de tu suscripción.</p>
+
+      <label>Plataforma</label>
+      <div class="platforms" id="platformGrid">
+        <button type="button" class="plat-btn active" data-plat="netflix">Netflix</button>
+        <button type="button" class="plat-btn" data-plat="disney">Disney+</button>
+        <button type="button" class="plat-btn" data-plat="prime">Prime</button>
+        <button type="button" class="plat-btn" data-plat="max">Max</button>
+        <button type="button" class="plat-btn" data-plat="paramount">Paramount+</button>
+        <button type="button" class="plat-btn" data-plat="spotify">Spotify</button>
+      </div>
+
+      <div id="tipoWrap">
+        <label for="tipoSelect">¿Qué necesitas?</label>
+        <select id="tipoSelect">
+          <option value="codigo">Código de inicio de sesión</option>
+          <option value="hogar">Actualizar hogar (Netflix)</option>
+        </select>
+      </div>
+
+      <label for="correoInput">Correo de la cuenta</label>
+      <input id="correoInput" type="email" placeholder="ejemplo@jonetwork.store" autocomplete="off" />
+
+      <label for="llaveInput">Tu WhatsApp o PIN de acceso</label>
+      <input id="llaveInput" type="text" placeholder="Ej: 0991234567" autocomplete="off" />
+
+      <button id="buscarBtn" class="btn-primary">Buscar código</button>
+
+      <div id="resultBox" class="result"></div>
+    </section>
+
+    <!-- VISTA ADMIN -->
+    <section id="adminView" class="card hidden">
+      <div id="adminLoginBox">
+        <h2>Panel Administrador</h2>
+        <p class="sub">Inicia sesión con tu cuenta de Firebase.</p>
+        <label for="adminEmail">Correo admin</label>
+        <input id="adminEmail" type="email" placeholder="tu@gmail.com" />
+        <label for="adminPass">Contraseña</label>
+        <input id="adminPass" type="password" placeholder="••••••••" />
+        <button id="loginBtn" class="btn-primary">Entrar</button>
+        <p id="loginErr" style="color:var(--err);font-size:.85rem;margin-top:10px;"></p>
+      </div>
+
+      <div id="adminPanelBox" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2>Clientes activos</h2>
+          <button id="logoutBtn" class="btn-ghost">Salir</button>
+        </div>
+
+        <label for="cCorreo">Correo de la cuenta entregada</label>
+        <input id="cCorreo" type="email" placeholder="cuenta@jonetwork.store" />
+
+        <label for="cLlave">WhatsApp o PIN del cliente (solo números/letras)</label>
+        <input id="cLlave" type="text" placeholder="0991234567" />
+
+        <label for="cNombre">Nombre del cliente (opcional)</label>
+        <input id="cNombre" type="text" placeholder="Ej: Carlos" />
+
+        <label for="cVence">Fecha de vencimiento</label>
+        <input id="cVence" type="date" />
+
+        <button id="saveClientBtn" class="btn-primary">Guardar cliente</button>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
+        <input id="searchClients" type="text" placeholder="Buscar cliente por correo, nombre o llave..." />
+        <div id="clientsList"></div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, deleteDoc, collection, getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // ================== CONFIGURACIÓN ==================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxFD9ifQXUGutvyk8Es26g0bFKPBaIRI6GD4gttslr8_sKoxmSphvoXq0OarumpO6zwg/exec";
+    const WHATSAPP_RENOVACION = "593962100879"; // Ej: 593991234567
+
+    // PEGA AQUÍ TU firebaseConfig (reemplaza todo este objeto):
+    const firebaseConfig = {
+    apiKey: "AIzaSyBUEX0yXucPuYYJwTqRnmBjaZqerk4RtBg",
+    authDomain: "jonetwork-codigos.firebaseapp.com",
+    projectId: "jonetwork-codigos",
+    storageBucket: "jonetwork-codigos.firebasestorage.app",
+    messagingSenderId: "498852310881",
+    appId: "1:498852310881:web:8c6ef55a7c02e6849a9f20"
+    };
+    // ===================================================
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    let plataformaActual = "netflix";
+    let clientesCache = [];
+
+    const cleanKey = (s) => s.trim().toLowerCase().replace(/\s+/g, "");
+    const makeDocId = (correo, llave) => `${cleanKey(correo)}__${cleanKey(llave)}`;
+    const hoyISO = () => new Date().toISOString().slice(0, 10);
+
+    // Selector de plataforma
+    document.querySelectorAll(".plat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".plat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        plataformaActual = btn.dataset.plat;
+        document.getElementById("tipoWrap").classList.toggle("hidden", plataformaActual !== "netflix");
+      });
+    });
+
+    // Cambiar vista Cliente / Admin
+    const clientView = document.getElementById("clientView");
+    const adminView = document.getElementById("adminView");
+    const toggleAdminBtn = document.getElementById("toggleAdminBtn");
+    toggleAdminBtn.addEventListener("click", () => {
+      const enAdmin = !adminView.classList.contains("hidden");
+      adminView.classList.toggle("hidden", enAdmin);
+      clientView.classList.toggle("hidden", !enAdmin);
+      toggleAdminBtn.textContent = enAdmin ? "Admin" : "Volver";
+    });
+
+    // Mostrar resultado al cliente
+    function showResult(ok, html) {
+      const box = document.getElementById("resultBox");
+      box.className = "result " + (ok ? "ok" : "err");
+      box.innerHTML = html;
+      box.style.display = "block";
+    }
+
+    // Buscar código (Cliente)
+    document.getElementById("buscarBtn").addEventListener("click", async () => {
+      const correo = cleanKey(document.getElementById("correoInput").value);
+      const llave = cleanKey(document.getElementById("llaveInput").value);
+      const tipo = plataformaActual === "netflix" ? document.getElementById("tipoSelect").value : "codigo";
+      const btn = document.getElementById("buscarBtn");
+
+      if (!correo || !llave) {
+        return showResult(false, "Ingresa el correo de la cuenta y tu WhatsApp o PIN.");
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Verificando suscripción...";
+      document.getElementById("resultBox").style.display = "none";
+
+      try {
+        const ref = doc(db, "clientes", makeDocId(correo, llave));
+        const snap = await getDoc(ref);
+
+        if (!snap.exists()) {
+          showResult(false, `No encontramos una suscripción activa con esos datos. Verifica el correo y tu WhatsApp/PIN.`);
+          return;
+        }
+
+        const data = snap.data();
+        if (!data.activo || data.vence < hoyISO()) {
+          const waUrl = `https://wa.me/${WHATSAPP_RENOVACION}?text=${encodeURIComponent("Hola, quiero renovar mi cuenta: " + correo)}`;
+          showResult(false, `
+            <div>Tu suscripción venció el <b>${data.vence}</b>.</div>
+            <a class="btn-wa" href="${waUrl}" target="_blank">Renovar por WhatsApp</a>
+          `);
+          return;
+        }
+
+        btn.textContent = "Buscando correo reciente...";
+        const url = `${APPS_SCRIPT_URL}?correo=${encodeURIComponent(correo)}&plataforma=${encodeURIComponent(plataformaActual)}&tipo=${encodeURIComponent(tipo)}`;
+        const resp = await fetch(url);
+        const json = await resp.json();
+
+        if (!json.ok) {
+          showResult(false, json.error || "No se pudo obtener el código.");
+          return;
+        }
+
+        if (json.tipo === "link") {
+          showResult(true, `
+            <div style="font-size:.85rem;color:var(--muted);">Enlace encontrado:</div>
+            <a class="btn-copy" href="${json.resultado}" target="_blank">Abrir enlace de Hogar</a>
+          `);
+        } else {
+          showResult(true, `
+            <div style="font-size:.85rem;color:var(--muted);text-align:center;">Tu código es:</div>
+            <div class="code-box">${json.resultado}</div>
+            <button class="btn-copy" id="copyCodeBtn">Copiar código</button>
+          `);
+          document.getElementById("copyCodeBtn").addEventListener("click", () => {
+            navigator.clipboard.writeText(json.resultado);
+            document.getElementById("copyCodeBtn").textContent = "¡Copiado!";
+          });
+        }
+      } catch (e) {
+        showResult(false, "Error de conexión. Intenta nuevamente.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Buscar código";
+      }
+    });
+
+    // Auth Admin
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById("adminLoginBox").classList.toggle("hidden", !!user);
+      document.getElementById("adminPanelBox").classList.toggle("hidden", !user);
+      if (user) cargarClientes();
+    });
+
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPass").value;
+      document.getElementById("loginErr").textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (e) {
+        document.getElementById("loginErr").textContent = "Correo o contraseña incorrectos.";
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    // Guardar cliente
+    document.getElementById("saveClientBtn").addEventListener("click", async () => {
+      const correo = cleanKey(document.getElementById("cCorreo").value);
+      const llave = cleanKey(document.getElementById("cLlave").value);
+      const nombre = document.getElementById("cNombre").value.trim();
+      const vence = document.getElementById("cVence").value;
+
+      if (!correo || !llave || !vence) return alert("Completa correo, WhatsApp/PIN y fecha de vencimiento.");
+
+      await setDoc(doc(db, "clientes", makeDocId(correo, llave)), {
+        correo, llave, nombre, vence, activo: true
+      });
+      document.getElementById("cCorreo").value = "";
+      document.getElementById("cLlave").value = "";
+      document.getElementById("cNombre").value = "";
+      cargarClientes();
+    });
+
+    // Listar clientes
+    async function cargarClientes() {
+      const snap = await getDocs(collection(db, "clientes"));
+      clientesCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderClientes();
+    }
+
+    function renderClientes() {
+      const q = document.getElementById("searchClients").value.trim().toLowerCase();
+      const cont = document.getElementById("clientsList");
+      const filtrados = clientesCache.filter(c =>
+        (c.correo + " " + c.llave + " " + (c.nombre || "")).toLowerCase().includes(q)
+      );
+
+      cont.innerHTML = filtrados.map(c => {
+        const vigente = c.activo && c.vence >= hoyISO();
+        return `
+          <div class="client-item">
+            <div class="client-top">
+              <b>${c.nombre || c.correo}</b>
+              <span class="badge ${vigente ? "ok" : "exp"}">${vigente ? "Activo" : "Vencido"}</span>
+            </div>
+            <div style="color:var(--muted);margin-top:4px;">${c.correo} • Llave: ${c.llave} • Vence: ${c.vence}</div>
+            <div class="mini-actions">
+              <button class="mini-btn" data-add30="${c.id}">+30 días</button>
+              <button class="mini-btn del" data-del="${c.id}">Eliminar</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      cont.querySelectorAll("[data-add30]").forEach(b => {
+        b.addEventListener("click", async () => {
+          const item = clientesCache.find(x => x.id === b.dataset.add30);
+          const base = new Date((item.vence >= hoyISO() ? item.vence : hoyISO()) + "T12:00:00");
+          base.setDate(base.getDate() + 30);
+          await setDoc(doc(db, "clientes", item.id), { ...item, vence: base.toISOString().slice(0, 10), activo: true });
+          cargarClientes();
+        });
+      });
+
+      cont.querySelectorAll("[data-del]").forEach(b => {
+        b.addEventListener("click", async () => {
+          if (!confirm("¿Eliminar este cliente?")) return;
+          await deleteDoc(doc(db, "clientes", b.dataset.del));
+          cargarClientes();
+        });
+      });
+    }
+
+    document.getElementById("searchClients").addEventListener("input", renderClientes);
+  </script>
+</body>
+</html>
