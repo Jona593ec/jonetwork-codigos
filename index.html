@@ -4,158 +4,531 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JONetwork | Centro de Códigos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0d12;
-      --card: #141824;
-      --border: #23293d;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --bg: #07090f;
+      --surface: rgba(17, 22, 35, 0.78);
+      --surface-solid: #111623;
+      --surface-2: rgba(10, 13, 22, 0.85);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(0, 229, 255, 0.4);
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --accent: #00e5ff;
       --accent-2: #7c3aed;
       --ok: #10b981;
       --err: #ef4444;
+      --radius: 18px;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
     body {
-      margin: 0; background: var(--bg); color: var(--text);
-      min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 18px;
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 15%, rgba(0, 229, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 88% 80%, rgba(124, 58, 237, 0.16) 0%, transparent 45%);
+      background-attachment: fixed;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
     }
-    .wrap { width: 100%; max-width: 500px; }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1060px;
+    }
+
+    /* HEADER */
     header {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      margin-bottom: 24px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
     }
-    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: .5px; }
-    .brand span { color: var(--accent); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .brand span {
+      background: linear-gradient(90deg, var(--accent), #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
     .btn-ghost {
-      background: transparent; border: 1px solid var(--border); color: var(--muted);
-      padding: 6px 12px; border-radius: 10px; cursor: pointer; font-size: .85rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
     }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      background: rgba(0, 229, 255, 0.08);
+      color: var(--accent);
     }
-    .sub-card {
-      background: #0e111a; border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px; margin-bottom: 16px;
+
+    /* LAYOUTS RESPONSIVOS */
+    .client-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+      max-width: 500px;
+      margin: 0 auto;
     }
-    h2 { margin: 0 0 6px; font-size: 1.15rem; }
-    h3 { margin: 0 0 10px; font-size: .98rem; color: var(--accent); }
-    p.sub { margin: 0 0 16px; color: var(--muted); font-size: .9rem; }
-    label { display: block; font-size: .82rem; color: var(--muted); margin: 10px 0 5px; }
-    input, select {
-      width: 100%; padding: 11px; border-radius: 10px; border: 1px solid var(--border);
-      background: #0e111a; color: var(--text); font-size: .93rem; outline: none;
+
+    .hero-panel {
+      display: none;
     }
-    .sub-card input, .sub-card select { background: #141824; }
-    input:focus, select:focus { border-color: var(--accent); }
-    .platforms {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 6px;
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
     }
-    .plat-btn {
-      padding: 10px 6px; border-radius: 10px; border: 1px solid var(--border);
-      background: #0e111a; color: var(--text); cursor: pointer; font-weight: 600; font-size: .85rem;
-      transition: .15s;
+
+    @media (min-width: 860px) {
+      .client-layout {
+        max-width: 960px;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 36px;
+        align-items: center;
+        margin-top: 20px;
+      }
+
+      .hero-panel {
+        display: block;
+        padding: 12px 8px;
+      }
+
+      .admin-grid {
+        grid-template-columns: 400px 1fr;
+        gap: 24px;
+      }
     }
-    .plat-btn.active {
-      border-color: var(--accent); background: rgba(0, 229, 255, .12); color: var(--accent);
+
+    /* HERO DESKTOP */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 18px;
     }
-    .btn-primary {
-      width: 100%; margin-top: 14px; padding: 12px; border: none; border-radius: 12px;
+
+    .hero-panel h1 {
+      font-size: 2.35rem;
+      line-height: 1.15;
+      margin: 0 0 14px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+    }
+
+    .hero-panel p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin: 0 0 26px;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 8px;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff; font-weight: 700; font-size: .96rem; cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      color: #fff;
     }
-    .btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+
+    /* CARDS */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .sub-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sub-card:last-child { margin-bottom: 0; }
+
+    h2 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 800; }
+    h3 { margin: 0 0 12px; font-size: 0.98rem; font-weight: 700; color: var(--accent); }
+    p.sub { margin: 0 0 18px; color: var(--muted); font-size: 0.88rem; }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 9, 15, 0.8);
+      color: var(--text);
+      font-size: 0.93rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.14);
+    }
+
+    /* PLATFORM BUTTONS WITH BRAND COLORS */
+    .platforms {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .plat-btn {
+      padding: 11px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 9, 15, 0.65);
+      color: #cbd5e1;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.83rem;
+      transition: all 0.18s ease;
+    }
+
+    .plat-btn:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .plat-btn.active[data-plat="netflix"]   { border-color: #e50914; background: rgba(229, 9, 20, 0.18); color: #ff5c64; box-shadow: 0 0 16px rgba(229, 9, 20, 0.22); }
+    .plat-btn.active[data-plat="disney"]    { border-color: #0072ff; background: rgba(0, 114, 255, 0.18); color: #60a5fa; box-shadow: 0 0 16px rgba(0, 114, 255, 0.22); }
+    .plat-btn.active[data-plat="prime"]     { border-color: #00a8e1; background: rgba(0, 168, 225, 0.18); color: #38bdf8; box-shadow: 0 0 16px rgba(0, 168, 225, 0.22); }
+    .plat-btn.active[data-plat="max"]       { border-color: #7c3aed; background: rgba(124, 58, 237, 0.2); color: #c4b5fd; box-shadow: 0 0 16px rgba(124, 58, 237, 0.25); }
+    .plat-btn.active[data-plat="paramount"] { border-color: #0064ff; background: rgba(0, 100, 255, 0.18); color: #60a5fa; box-shadow: 0 0 16px rgba(0, 100, 255, 0.22); }
+    .plat-btn.active[data-plat="spotify"]   { border-color: #1db954; background: rgba(29, 185, 84, 0.18); color: #4ade80; box-shadow: 0 0 16px rgba(29, 185, 84, 0.22); }
+
+    /* BUTTONS */
+    .btn-primary {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.15s, opacity 0.15s;
+      box-shadow: 0 8px 22px rgba(0, 229, 255, 0.18);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .btn-cancel {
-      width: 100%; margin-top: 8px; padding: 10px; border-radius: 10px;
-      border: 1px solid var(--border); background: transparent; color: var(--muted);
-      font-weight: 600; cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
     }
+
+    /* RESULTS */
     .result {
-      margin-top: 14px; padding: 14px; border-radius: 12px; display: none;
-      border: 1px solid var(--border); background: #0e111a;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      display: none;
+      border: 1px solid var(--border);
+      background: rgba(7, 9, 15, 0.9);
+      animation: fadeIn 0.22s ease;
     }
-    .result.ok { border-color: var(--ok); }
-    .result.err { border-color: var(--err); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result.ok { border-color: rgba(16, 185, 129, 0.6); box-shadow: 0 0 20px rgba(16, 185, 129, 0.12); }
+    .result.err { border-color: rgba(239, 68, 68, 0.55); color: #fca5a5; font-size: 0.88rem; }
+
     .code-box {
-      font-size: 1.8rem; font-weight: 800; letter-spacing: 4px; text-align: center;
-      color: var(--accent); margin: 8px 0; word-break: break-all;
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: 6px;
+      text-align: center;
+      color: var(--accent);
+      text-shadow: 0 0 18px rgba(0, 229, 255, 0.35);
+      margin: 10px 0 12px;
+      word-break: break-all;
     }
+
     .btn-copy, .btn-wa {
-      width: 100%; padding: 10px; border-radius: 10px; border: none; cursor: pointer;
-      font-weight: 700; margin-top: 8px; display: block; text-align: center; text-decoration: none;
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      display: block;
+      text-align: center;
+      text-decoration: none;
     }
-    .btn-copy { background: var(--ok); color: #062118; }
+
+    .btn-copy { background: var(--ok); color: #052e16; }
     .btn-wa { background: #25D366; color: #052e16; }
-    .hidden { display: none !important; }
+
+    /* ADMIN STATS & LIST */
+    .login-wrap {
+      max-width: 420px;
+      margin: 24px auto 0;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-pill b { display: block; font-size: 1.2rem; }
+    .stat-pill span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .stat-pill.ok b { color: #34d399; }
+    .stat-pill.exp b { color: #f87171; }
+
+    .clients-scroll {
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
     .client-item {
-      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
-      margin-top: 10px; background: #0e111a; font-size: .85rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      background: var(--surface-2);
+      font-size: 0.86rem;
+      transition: border-color 0.15s;
     }
-    .client-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .badges { display: flex; gap: 5px; align-items: center; }
-    .badge { padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; }
-    .badge.ok { background: rgba(16,185,129,.2); color: #34d399; }
-    .badge.exp { background: rgba(239,68,68,.2); color: #f87171; }
-    .badge.plat { background: rgba(0,229,255,.15); color: var(--accent); text-transform: uppercase; }
-    .mini-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+
+    .client-item:hover { border-color: rgba(255, 255, 255, 0.16); }
+    .client-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badges { display: flex; gap: 6px; align-items: center; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
+    .badge.ok { background: rgba(16, 185, 129, 0.18); color: #34d399; }
+    .badge.exp { background: rgba(239, 68, 68, 0.18); color: #f87171; }
+    .badge.plat { background: rgba(0, 229, 255, 0.14); color: var(--accent); text-transform: uppercase; }
+
+    .client-meta {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 0.8rem;
+      word-break: break-word;
+    }
+
+    .mini-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
     .mini-btn {
-      padding: 6px 4px; border-radius: 8px; border: 1px solid var(--border);
-      background: #141824; color: var(--text); cursor: pointer; font-size: .75rem; font-weight: 600;
+      padding: 7px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: background 0.15s;
     }
-    .mini-btn.code { border-color: rgba(0,229,255,.4); color: var(--accent); }
-    .mini-btn.edit { border-color: rgba(124,58,237,.5); color: #c4b5fd; }
-    .mini-btn.del { border-color: rgba(239,68,68,.4); color: #f87171; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .mini-btn:hover { background: rgba(255, 255, 255, 0.08); }
+    .mini-btn.code { border-color: rgba(0, 229, 255, 0.35); color: var(--accent); }
+    .mini-btn.edit { border-color: rgba(124, 58, 237, 0.45); color: #c4b5fd; }
+    .mini-btn.del { border-color: rgba(239, 68, 68, 0.35); color: #f87171; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="app-shell">
     <header>
-      <div class="brand">JO<span>Network</span></div>
-      <button id="toggleAdminBtn" class="btn-ghost">Admin</button>
+      <div class="brand">
+        <div class="brand-dot"></div>
+        JO<span>Network</span>
+      </div>
+      <button id="toggleAdminBtn" class="btn-ghost">Panel Admin</button>
     </header>
 
     <!-- VISTA CLIENTE -->
-    <section id="clientView" class="card">
-      <h2>Consultar código</h2>
-      <p class="sub">Elige tu plataforma e ingresa los datos de tu suscripción.</p>
-
-      <label>Plataforma</label>
-      <div class="platforms" id="platformGrid">
-        <button type="button" class="plat-btn active" data-plat="netflix">Netflix</button>
-        <button type="button" class="plat-btn" data-plat="disney">Disney+</button>
-        <button type="button" class="plat-btn" data-plat="prime">Prime</button>
-        <button type="button" class="plat-btn" data-plat="max">Max</button>
-        <button type="button" class="plat-btn" data-plat="paramount">Paramount+</button>
-        <button type="button" class="plat-btn" data-plat="spotify">Spotify</button>
+    <main id="clientView" class="client-layout">
+      <div class="hero-panel">
+        <div class="hero-badge">⚡ Entrega automática 24/7</div>
+        <h1>Tus códigos de acceso al instante.</h1>
+        <p>Sin esperas ni mensajes. Obtén tu código de inicio de sesión o enlace de actualización de hogar en segundos.</p>
+        <div class="steps-list">
+          <div class="step-row">
+            <div class="step-num">1</div>
+            <div>Pide primero el código desde tu TV, celular o navegador.</div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">2</div>
+            <div>Selecciona tu plataforma e ingresa tu correo y WhatsApp/PIN.</div>
+          </div>
+          <div class="step-row">
+            <div class="step-num">3</div>
+            <div>Espera 15 segundos y presiona <b>Buscar código</b>.</div>
+          </div>
+        </div>
       </div>
 
-      <div id="tipoWrap">
-        <label for="tipoSelect">¿Qué necesitas?</label>
-        <select id="tipoSelect">
-          <option value="codigo">Código de inicio de sesión</option>
-          <option value="hogar">Actualizar hogar (Netflix)</option>
-        </select>
-      </div>
+      <section class="card">
+        <h2>Consultar código</h2>
+        <p class="sub">Elige tu plataforma e ingresa los datos de tu suscripción.</p>
 
-      <label for="correoInput">Correo de la cuenta</label>
-      <input id="correoInput" type="email" placeholder="ejemplo@jonetwork.store" autocomplete="off" />
+        <label>Plataforma</label>
+        <div class="platforms" id="platformGrid">
+          <button type="button" class="plat-btn active" data-plat="netflix">Netflix</button>
+          <button type="button" class="plat-btn" data-plat="disney">Disney+</button>
+          <button type="button" class="plat-btn" data-plat="prime">Prime</button>
+          <button type="button" class="plat-btn" data-plat="max">Max</button>
+          <button type="button" class="plat-btn" data-plat="paramount">Paramount+</button>
+          <button type="button" class="plat-btn" data-plat="spotify">Spotify</button>
+        </div>
 
-      <label for="llaveInput">Tu WhatsApp o PIN de acceso</label>
-      <input id="llaveInput" type="text" placeholder="Ej: 0991234567" autocomplete="off" />
+        <div id="tipoWrap">
+          <label for="tipoSelect">¿Qué necesitas?</label>
+          <select id="tipoSelect">
+            <option value="codigo">Código de inicio de sesión (4 dígitos)</option>
+            <option value="hogar">Actualizar hogar (Netflix)</option>
+          </select>
+        </div>
 
-      <button id="buscarBtn" class="btn-primary">Buscar código</button>
+        <label for="correoInput">Correo de la cuenta</label>
+        <input id="correoInput" type="email" placeholder="ejemplo@jonetwork.store" autocomplete="off" />
 
-      <div id="resultBox" class="result"></div>
-    </section>
+        <label for="llaveInput">Tu WhatsApp o PIN de acceso</label>
+        <input id="llaveInput" type="text" placeholder="Ej: 0991234567" autocomplete="off" />
+
+        <button id="buscarBtn" class="btn-primary">Buscar código</button>
+
+        <div id="resultBox" class="result"></div>
+      </section>
+    </main>
 
     <!-- VISTA ADMIN -->
-    <section id="adminView" class="card hidden">
-      <div id="adminLoginBox">
+    <section id="adminView" class="hidden">
+      <div id="adminLoginBox" class="card login-wrap">
         <h2>Panel Administrador</h2>
-        <p class="sub">Inicia sesión con tu cuenta de Firebase.</p>
+        <p class="sub">Inicia sesión con tu cuenta autorizada de Firebase.</p>
         <label for="adminEmail">Correo admin</label>
         <input id="adminEmail" type="email" placeholder="tu@gmail.com" />
         <label for="adminPass">Contraseña</label>
@@ -165,18 +538,46 @@
       </div>
 
       <div id="adminPanelBox" class="hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-          <h2>Panel Admin</h2>
-          <button id="logoutBtn" class="btn-ghost">Salir</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <h2 style="margin:0;">Gestión JONetwork</h2>
+          <button id="logoutBtn" class="btn-ghost">Cerrar sesión</button>
         </div>
 
-        <!-- BUSCADOR RÁPIDO SIN PIN (SOLO ADMIN) -->
-        <div class="sub-card">
-          <h3>⚡ Búsqueda rápida (Sin PIN)</h3>
-          <div class="row-2">
-            <div>
-              <label for="qPlat">Plataforma</label>
-              <select id="qPlat">
+        <div class="admin-grid">
+          <!-- COLUMNA IZQUIERDA: BUSCADOR RÁPIDO + FORMULARIO -->
+          <div>
+            <div class="card" style="margin-bottom:18px;">
+              <h3>⚡ Búsqueda rápida (Sin PIN)</h3>
+              <div class="row-2">
+                <div>
+                  <label for="qPlat">Plataforma</label>
+                  <select id="qPlat">
+                    <option value="netflix">Netflix</option>
+                    <option value="disney">Disney+</option>
+                    <option value="prime">Prime Video</option>
+                    <option value="max">Max</option>
+                    <option value="paramount">Paramount+</option>
+                    <option value="spotify">Spotify</option>
+                  </select>
+                </div>
+                <div id="qTipoWrap">
+                  <label for="qTipo">Tipo</label>
+                  <select id="qTipo">
+                    <option value="codigo">Código</option>
+                    <option value="hogar">Hogar</option>
+                  </select>
+                </div>
+              </div>
+              <label for="qCorreo">Correo de la cuenta</label>
+              <input id="qCorreo" type="email" placeholder="correo@jonetwork.store" />
+              <button id="qBuscarBtn" class="btn-primary">Sacar código ahora</button>
+              <div id="adminResultBox" class="result"></div>
+            </div>
+
+            <div class="card">
+              <h3 id="formTitle">➕ Agregar cliente</h3>
+              <label for="cPlataforma">Plataforma</label>
+              <select id="cPlataforma">
                 <option value="netflix">Netflix</option>
                 <option value="disney">Disney+</option>
                 <option value="prime">Prime Video</option>
@@ -184,52 +585,41 @@
                 <option value="paramount">Paramount+</option>
                 <option value="spotify">Spotify</option>
               </select>
-            </div>
-            <div id="qTipoWrap">
-              <label for="qTipo">Tipo</label>
-              <select id="qTipo">
-                <option value="codigo">Código</option>
-                <option value="hogar">Hogar</option>
-              </select>
+
+              <label for="cCorreo">Correo de la cuenta entregada</label>
+              <input id="cCorreo" type="email" placeholder="cuenta@jonetwork.store" />
+
+              <div class="row-2">
+                <div>
+                  <label for="cLlave">WhatsApp o PIN</label>
+                  <input id="cLlave" type="text" placeholder="0991234567" />
+                </div>
+                <div>
+                  <label for="cVence">Vencimiento</label>
+                  <input id="cVence" type="date" />
+                </div>
+              </div>
+
+              <label for="cNombre">Nombre del cliente (opcional)</label>
+              <input id="cNombre" type="text" placeholder="Ej: Carlos" />
+
+              <button id="saveClientBtn" class="btn-primary">Guardar cliente</button>
+              <button id="cancelEditBtn" class="btn-cancel hidden">Cancelar edición</button>
             </div>
           </div>
-          <label for="qCorreo">Correo de la cuenta</label>
-          <input id="qCorreo" type="email" placeholder="correo@jonetwork.store" />
-          <button id="qBuscarBtn" class="btn-primary">Sacar código ahora</button>
-          <div id="adminResultBox" class="result"></div>
+
+          <!-- COLUMNA DERECHA: ESTADÍSTICAS + LISTA -->
+          <div class="card">
+            <h3>👥 Clientes registrados</h3>
+            <div class="stats-bar">
+              <div class="stat-pill"><b id="statTotal">0</b><span>Total</span></div>
+              <div class="stat-pill ok"><b id="statActivos">0</b><span>Activos</span></div>
+              <div class="stat-pill exp"><b id="statVencidos">0</b><span>Vencidos</span></div>
+            </div>
+            <input id="searchClients" type="text" placeholder="Buscar por correo, plataforma, nombre o llave..." />
+            <div id="clientsList" class="clients-scroll"></div>
+          </div>
         </div>
-
-        <!-- FORMULARIO AGREGAR / EDITAR CLIENTE -->
-        <div class="sub-card">
-          <h3 id="formTitle">➕ Agregar cliente</h3>
-          <label for="cPlataforma">Plataforma</label>
-          <select id="cPlataforma">
-            <option value="netflix">Netflix</option>
-            <option value="disney">Disney+</option>
-            <option value="prime">Prime Video</option>
-            <option value="max">Max</option>
-            <option value="paramount">Paramount+</option>
-            <option value="spotify">Spotify</option>
-          </select>
-
-          <label for="cCorreo">Correo de la cuenta entregada</label>
-          <input id="cCorreo" type="email" placeholder="cuenta@jonetwork.store" />
-
-          <label for="cLlave">WhatsApp o PIN del cliente</label>
-          <input id="cLlave" type="text" placeholder="0991234567" />
-
-          <label for="cNombre">Nombre del cliente (opcional)</label>
-          <input id="cNombre" type="text" placeholder="Ej: Carlos" />
-
-          <label for="cVence">Fecha de vencimiento</label>
-          <input id="cVence" type="date" />
-
-          <button id="saveClientBtn" class="btn-primary">Guardar cliente</button>
-          <button id="cancelEditBtn" class="btn-cancel hidden">Cancelar edición</button>
-        </div>
-
-        <input id="searchClients" type="text" placeholder="Buscar por correo, plataforma, nombre o llave..." />
-        <div id="clientsList"></div>
       </div>
     </section>
   </div>
@@ -296,10 +686,9 @@
       const enAdmin = !adminView.classList.contains("hidden");
       adminView.classList.toggle("hidden", enAdmin);
       clientView.classList.toggle("hidden", !enAdmin);
-      toggleAdminBtn.textContent = enAdmin ? "Admin" : "Volver";
+      toggleAdminBtn.textContent = enAdmin ? "Panel Admin" : "Volver a Cliente";
     });
 
-    // Mostrar resultado en un contenedor específico
     function renderResult(boxId, ok, html) {
       const box = document.getElementById(boxId);
       box.className = "result " + (ok ? "ok" : "err");
@@ -319,19 +708,19 @@
 
       if (json.tipo === "link") {
         renderResult(boxId, true, `
-          <div style="font-size:.85rem;color:var(--muted);">Enlace encontrado:</div>
+          <div style="font-size:.85rem;color:var(--muted);text-align:center;">Enlace de hogar encontrado:</div>
           <a class="btn-copy" href="${json.resultado}" target="_blank">Abrir enlace de Hogar</a>
         `);
       } else {
         const btnId = "copy_" + boxId;
         renderResult(boxId, true, `
-          <div style="font-size:.85rem;color:var(--muted);text-align:center;">Código encontrado:</div>
+          <div style="font-size:.82rem;color:var(--muted);text-align:center;">Código encontrado:</div>
           <div class="code-box">${json.resultado}</div>
           <button class="btn-copy" id="${btnId}">Copiar código</button>
         `);
         document.getElementById(btnId).addEventListener("click", () => {
           navigator.clipboard.writeText(json.resultado);
-          document.getElementById(btnId).textContent = "¡Copiado!";
+          document.getElementById(btnId).textContent = "¡Copiado al portapapeles!";
         });
       }
     }
@@ -428,7 +817,6 @@
 
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
-    // Limpiar formulario cliente
     function resetForm() {
       editingId = null;
       document.getElementById("formTitle").textContent = "➕ Agregar cliente";
@@ -443,7 +831,6 @@
 
     document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
 
-    // Guardar o actualizar cliente
     document.getElementById("saveClientBtn").addEventListener("click", async () => {
       const plataforma = document.getElementById("cPlataforma").value;
       const correo = cleanKey(document.getElementById("cCorreo").value);
@@ -458,7 +845,6 @@
         plataforma, correo, llave, nombre, vence, activo: true
       });
 
-      // Si estaba editando y cambió el correo o la llave, borra el registro viejo
       if (editingId && editingId !== newId) {
         await deleteDoc(doc(db, "clientes", editingId));
       }
@@ -467,7 +853,6 @@
       cargarClientes();
     });
 
-    // Listar clientes
     async function cargarClientes() {
       const snap = await getDocs(collection(db, "clientes"));
       clientesCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -477,12 +862,19 @@
     function renderClientes() {
       const q = document.getElementById("searchClients").value.trim().toLowerCase();
       const cont = document.getElementById("clientsList");
+      const hoy = hoyISO();
+
+      const activos = clientesCache.filter(c => c.activo && c.vence >= hoy).length;
+      document.getElementById("statTotal").textContent = clientesCache.length;
+      document.getElementById("statActivos").textContent = activos;
+      document.getElementById("statVencidos").textContent = clientesCache.length - activos;
+
       const filtrados = clientesCache.filter(c =>
         (c.correo + " " + c.llave + " " + (c.nombre || "") + " " + (c.plataforma || "")).toLowerCase().includes(q)
       );
 
       cont.innerHTML = filtrados.map(c => {
-        const vigente = c.activo && c.vence >= hoyISO();
+        const vigente = c.activo && c.vence >= hoy;
         const plat = c.plataforma || "netflix";
         return `
           <div class="client-item">
@@ -493,7 +885,7 @@
                 <span class="badge ${vigente ? "ok" : "exp"}">${vigente ? "Activo" : "Vencido"}</span>
               </div>
             </div>
-            <div style="color:var(--muted);margin-top:4px;">${c.correo} • Llave: ${c.llave} • Vence: ${c.vence}</div>
+            <div class="client-meta">${c.correo} • Llave: ${c.llave} • Vence: ${c.vence}</div>
             <div class="mini-actions">
               <button class="mini-btn code" data-code="${c.id}">Código</button>
               <button class="mini-btn edit" data-edit="${c.id}">Editar</button>
