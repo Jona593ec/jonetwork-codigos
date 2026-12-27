@@ -14,7 +14,6 @@
       --surface-solid: #111623;
       --surface-2: rgba(10, 13, 22, 0.85);
       --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(0, 229, 255, 0.4);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #00e5ff;
@@ -67,9 +66,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 800;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
     }
 
     .brand-dot {
@@ -78,9 +77,10 @@
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 12px var(--accent);
+      flex-shrink: 0;
     }
 
-    .brand span {
+    .brand-text span {
       background: linear-gradient(90deg, var(--accent), #a78bfa);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -217,16 +217,6 @@
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
     }
 
-    .sub-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .sub-card:last-child { margin-bottom: 0; }
-
     h2 { margin: 0 0 6px; font-size: 1.25rem; font-weight: 800; }
     h3 { margin: 0 0 12px; font-size: 0.98rem; font-weight: 700; color: var(--accent); }
     p.sub { margin: 0 0 18px; color: var(--muted); font-size: 0.88rem; }
@@ -256,7 +246,7 @@
       box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.14);
     }
 
-    /* PLATFORM BUTTONS WITH BRAND COLORS */
+    /* PLATFORM BUTTONS WITH ICONS & BRAND COLORS */
     .platforms {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -265,20 +255,38 @@
     }
 
     .plat-btn {
-      padding: 11px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 6px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: rgba(7, 9, 15, 0.65);
       color: #cbd5e1;
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.83rem;
+      font-size: 0.8rem;
       transition: all 0.18s ease;
+    }
+
+    .plat-icon {
+      width: 22px;
+      height: 22px;
+      display: block;
+      opacity: 0.85;
+      transition: transform 0.18s ease, opacity 0.18s ease;
     }
 
     .plat-btn:hover {
       border-color: rgba(255, 255, 255, 0.22);
       transform: translateY(-1px);
+    }
+
+    .plat-btn.active .plat-icon {
+      opacity: 1;
+      transform: scale(1.08);
     }
 
     .plat-btn.active[data-plat="netflix"]   { border-color: #e50914; background: rgba(229, 9, 20, 0.18); color: #ff5c64; box-shadow: 0 0 16px rgba(229, 9, 20, 0.22); }
@@ -463,7 +471,7 @@
     <header>
       <div class="brand">
         <div class="brand-dot"></div>
-        JO<span>Network</span>
+        <div class="brand-text">JO<span>Network</span></div>
       </div>
       <button id="toggleAdminBtn" class="btn-ghost">Panel Admin</button>
     </header>
@@ -477,15 +485,15 @@
         <div class="steps-list">
           <div class="step-row">
             <div class="step-num">1</div>
-            <div>Pide primero el código desde tu TV, celular o navegador.</div>
+            <div>Selecciona tu plataforma y escoge la opción que necesitas.</div>
           </div>
           <div class="step-row">
             <div class="step-num">2</div>
-            <div>Selecciona tu plataforma e ingresa tu correo y WhatsApp/PIN.</div>
+            <div>Ingresa el correo de tu cuenta y tu WhatsApp o PIN de acceso.</div>
           </div>
           <div class="step-row">
             <div class="step-num">3</div>
-            <div>Espera 15 segundos y presiona <b>Buscar código</b>.</div>
+            <div>Espera unos segundos y presiona <b>Buscar código</b>.</div>
           </div>
         </div>
       </div>
@@ -496,12 +504,55 @@
 
         <label>Plataforma</label>
         <div class="platforms" id="platformGrid">
-          <button type="button" class="plat-btn active" data-plat="netflix">Netflix</button>
-          <button type="button" class="plat-btn" data-plat="disney">Disney+</button>
-          <button type="button" class="plat-btn" data-plat="prime">Prime</button>
-          <button type="button" class="plat-btn" data-plat="max">Max</button>
-          <button type="button" class="plat-btn" data-plat="paramount">Paramount+</button>
-          <button type="button" class="plat-btn" data-plat="spotify">Spotify</button>
+          <button type="button" class="plat-btn active" data-plat="netflix">
+            <svg class="plat-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M5 2h4.2l5.6 14.3V2H19v20h-4.1L9.2 7.5V22H5V2z"/>
+            </svg>
+            Netflix
+          </button>
+
+          <button type="button" class="plat-btn" data-plat="disney">
+            <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M3 13c3-6 12-8 17-3"/>
+              <path d="M12 10v10M7 15h10"/>
+              <circle cx="19" cy="6" r="1.5" fill="currentColor" stroke="none"/>
+            </svg>
+            Disney+
+          </button>
+
+          <button type="button" class="plat-btn" data-plat="prime">
+            <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="8,5 18,10.5 8,16" fill="currentColor" stroke="none"/>
+              <path d="M4 18.5c4.5 2.5 11.5 2.5 16 0"/>
+            </svg>
+            Prime
+          </button>
+
+          <button type="button" class="plat-btn" data-plat="max">
+            <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18V7l4.5 6L12 7v11"/>
+              <circle cx="17.5" cy="14" r="3.5"/>
+            </svg>
+            Max
+          </button>
+
+          <button type="button" class="plat-btn" data-plat="paramount">
+            <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19l8-13 8 13H4z"/>
+              <path d="M9 19l3-5 3 5"/>
+            </svg>
+            Paramount+
+          </button>
+
+          <button type="button" class="plat-btn" data-plat="spotify">
+            <svg class="plat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9.5"/>
+              <path d="M7.5 9.8c3.2-1 6.8-.8 9.5.8"/>
+              <path d="M8.3 13c2.6-.7 5.5-.5 7.7.7"/>
+              <path d="M9.2 16c2-.5 4.2-.3 5.8.6"/>
+            </svg>
+            Spotify
+          </button>
         </div>
 
         <div id="tipoWrap">
@@ -772,6 +823,8 @@
     // Búsqueda rápida Admin (Sin PIN)
     document.getElementById("qPlat").addEventListener("change", (e) => {
       document.getElementById("qTipoWrap").classList.toggle("hidden", e.target.value !== "netflix");
+      document.getElementById("qCorreo").value = "";
+      document.getElementById("adminResultBox").style.display = "none";
     });
 
     async function ejecutarBusquedaAdmin(correo, plat, tipo) {
